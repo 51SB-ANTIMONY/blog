@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
-import { ACCOUNTS_URL, LOGIN_PATH, articlesHref } from "@/lib/links";
+import { ACCOUNTS_URL, APPLICATIONS_URL, LOGIN_PATH, articlesHref } from "@/lib/links";
 import type { Me } from "@/lib/types";
 import { Bi, SrOnly, Tx } from "./Bi";
 import Logo from "./Logo";
 import LogoutButton from "./LogoutButton";
 import { LangToggle, ThemeToggle } from "./PrefToggles";
-import { PencilIcon, SearchIcon } from "./icons";
+import { AppsIcon, PencilIcon, SearchIcon } from "./icons";
 
 // 지금 보고 있는 메뉴 (all: 전체 기록, 카테고리 slug, search: 검색)
 export type MenuKey = "all" | "news" | "prayer" | "daily" | "study" | "search";
@@ -61,6 +61,10 @@ export default function SiteHeader({ me, current }: { me: Me | null; current?: M
           <SearchLink current={current} className="ib hdr-dsk" />
           <LangToggle />
           <ThemeToggle />
+          <a href={APPLICATIONS_URL} className="ib">
+            <AppsIcon />
+            <SrOnly k="apps" />
+          </a>
           {me ? (
             <span className="me">
               {/* 닉네임을 누르면 accounts(accounts.antimony.kr)로 */}

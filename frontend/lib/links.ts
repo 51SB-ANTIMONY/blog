@@ -3,6 +3,9 @@
 export const ACCOUNTS_URL =
   process.env.NEXT_PUBLIC_ACCOUNTS_URL ?? (process.env.NODE_ENV === "production" ? "https://accounts.antimony.kr" : "http://localhost:3001");
 
+// 상단바의 애플리케이션 버튼이 가는 곳
+export const APPLICATIONS_URL = "https://applications.antimony.kr";
+
 // blog backend가 accounts 로그인을 시작하는 주소 (proxy.ts가 Spring에 넘긴다)
 export const LOGIN_PATH = "/oauth2/authorization/accounts";
 

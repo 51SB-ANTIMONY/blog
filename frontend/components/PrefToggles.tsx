@@ -2,20 +2,18 @@
 
 import { text } from "@/lib/i18n";
 import { setLang, setTheme, useLang, useTheme } from "@/lib/prefs";
+import { Bi } from "./Bi";
 import { MoonIcon, SunIcon } from "./icons";
 
-// KO/EN 전환. 선택된 쪽의 색은 CSS가 <html lang>을 보고 칠한다 (처음 그릴 때부터 맞게).
+// KO/EN 전환. 지금 언어를 보여 주고 누르면 다른 언어로 바꾼다.
+// 글자는 CSS가 <html lang>을 보고 고른다 (처음 그릴 때부터 맞게).
 export function LangToggle() {
   const lang = useLang();
+  const label = text(lang, "langSwitch");
   return (
-    <div className="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="ko" aria-pressed={lang === "ko"} onClick={() => setLang("ko")}>
-        KO
-      </button>
-      <button type="button" data-lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-        EN
-      </button>
-    </div>
+    <button type="button" className="ib lang-btn" aria-label={label} title={label} onClick={() => setLang(lang === "ko" ? "en" : "ko")}>
+      <Bi ko="KO" en="EN" />
+    </button>
   );
 }
 

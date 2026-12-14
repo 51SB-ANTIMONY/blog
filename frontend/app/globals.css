@@ -200,9 +200,9 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
   /* -webkit- 접두어는 직접 쓰지 않는다. 같이 쓰면 빌드(CSS 압축) 과정에서 표준 속성이 지워져 Chrome에서 블러가 꺼진다. */
-  backdrop-filter: saturate(1.5) blur(20px);
+  backdrop-filter: saturate(1.3) blur(16px);
 }
 .bar {
   height: 64px;
@@ -262,33 +262,6 @@ textarea:focus-visible {
   margin-left: auto;
   min-width: 0;
 }
-.lang {
-  display: inline-flex;
-  border: 1px solid var(--ln);
-  border-radius: 999px;
-  padding: 3px;
-  height: 40px;
-  align-items: center;
-  flex: none;
-}
-.lang button {
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  height: 32px;
-  width: 42px;
-  padding: 0;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--sub);
-}
-/* 선택된 언어: 스크립트가 <html lang>을 바꾸는 즉시 맞게 칠한다 */
-html:not([lang="en"]) .lang [data-lang="ko"],
-html[lang="en"] .lang [data-lang="en"] {
-  background: var(--tx);
-  color: var(--bg);
-}
 .ib {
   position: relative;
   width: 40px;
@@ -309,11 +282,16 @@ html[lang="en"] .lang [data-lang="en"] {
   background: var(--card);
   color: var(--lk);
 }
+.lang-btn {
+  padding-top: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
 .pillbtn {
   height: 40px;
   display: inline-flex;
   align-items: center;
-  padding: 0 16px;
+  padding: 3px 16px 0;
   border-radius: 999px;
   border: 1px solid var(--ln);
   font-size: 15px;
@@ -329,7 +307,8 @@ html[lang="en"] .lang [data-lang="en"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0 4px 0 16px;
+  padding: 0 5px 0 16px;
+  max-width: 15em;
   border-radius: 999px;
   border: 1px solid var(--ln);
   font-size: 15px;
@@ -338,6 +317,7 @@ html[lang="en"] .lang [data-lang="en"] {
   min-width: 0;
 }
 .me-name {
+  padding-top: 3px;
   max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -348,8 +328,9 @@ html[lang="en"] .lang [data-lang="en"] {
 }
 .lo {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
+  opacity: 0.8;
   border: 1px solid var(--ln);
   border-radius: 50%;
   background: transparent;
@@ -2116,15 +2097,14 @@ mark {
     margin-top: 9.8px;
   }
   .right {
-    gap: 6px;
+    gap: 4px;
   }
-  .lang {
-    height: 36px;
-  }
-  .lang button {
-    height: 28px;
-    width: 30px;
+  .lang-btn {
     font-size: 12.5px;
+  }
+  .lo {
+    width: 28px;
+    height: 28px;
   }
   .ib {
     width: 36px;
@@ -2375,10 +2355,6 @@ mark {
 @media (max-width: 360px) {
   .right {
     gap: 4px;
-  }
-  .lang button {
-    width: 28px;
-    font-size: 12px;
   }
   .pillbtn {
     padding: 0 10px;

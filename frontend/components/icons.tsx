@@ -36,6 +36,17 @@ export function MoonIcon({ className }: { className?: string }) {
   );
 }
 
+export function AppsIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <rect x="2.8" y="2.8" width="6" height="6" rx="1.5" />
+      <rect x="11.2" y="2.8" width="6" height="6" rx="1.5" />
+      <rect x="2.8" y="11.2" width="6" height="6" rx="1.5" />
+      <rect x="11.2" y="11.2" width="6" height="6" rx="1.5" />
+    </svg>
+  );
+}
+
 export function LogoutIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
